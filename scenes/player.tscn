@@ -1,0 +1,67 @@
+[gd_scene load_steps=12 format=3 uid="uid://br60hdg7cjcjv"]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_4uxvj"]
+[ext_resource type="Texture2D" uid="uid://cgg7b6vx5d2g1" path="res://assets/sprites/placeholder.png" id="1_sdo43"]
+[ext_resource type="Texture2D" uid="uid://3ujb18gfkfoh" path="res://assets/sprites/light.png" id="3_nt6hj"]
+[ext_resource type="Script" path="res://scripts/ambience.gd" id="5_dkxev"]
+[ext_resource type="AudioStream" uid="uid://dn6wmeoa75jhn" path="res://assets/audio/ambience.mp3" id="5_n0gjd"]
+[ext_resource type="PackedScene" uid="uid://iiiqatrth1ce" path="res://scenes/room_counter.tscn" id="6_jyen7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2hrnl"]
+size = Vector2(38, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h0grr"]
+atlas = ExtResource("1_sdo43")
+region = Rect2(0, 0, 62, 67)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_71k0h"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h0grr")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_l2qoy"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wpait"]
+gradient = SubResource("Gradient_l2qoy")
+fill = 1
+fill_from = Vector2(0.5, 0.472477)
+fill_to = Vector2(0.926606, 0.330275)
+
+[node name="player" type="CharacterBody2D" groups=["player"]]
+script = ExtResource("1_4uxvj")
+speed = 300
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["player"]]
+shape = SubResource("RectangleShape2D_2hrnl")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_71k0h")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(2.5, 2.5)
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(96, 0)
+scale = Vector2(0.346157, 0.3125)
+shadow_enabled = true
+texture = ExtResource("3_nt6hj")
+texture_scale = 2.0
+
+[node name="PointLight2D2" type="PointLight2D" parent="."]
+position = Vector2(-9.53674e-07, -7.62939e-06)
+scale = Vector2(1.3125, 1.39063)
+texture = SubResource("GradientTexture2D_wpait")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_n0gjd")
+script = ExtResource("5_dkxev")
+
+[node name="room_counter" parent="." instance=ExtResource("6_jyen7")]
+follow_viewport_scale = 1000.0

@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://dkpe30glrlyqu"]
+
+[ext_resource type="Script" path="res://scripts/tpPoint.gd" id="1_tqx2w"]
+[ext_resource type="Texture2D" uid="uid://b1u1p0ak6u7sb" path="res://assets/sprites/pointA.png" id="1_yedqg"]
+
+[node name="Point A" type="Node2D"]
+script = ExtResource("1_tqx2w")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_yedqg")

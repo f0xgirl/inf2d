@@ -1,0 +1,19 @@
+[gd_scene load_steps=2 format=3 uid="uid://cti0aw4u0i1xd"]
+
+[ext_resource type="Script" path="res://scripts/start.gd" id="1_r618r"]
+
+[node name="start" type="Node2D"]
+script = ExtResource("1_r618r")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 224.0
+offset_top = 128.0
+offset_right = 446.0
+offset_bottom = 151.0
+text = "space to start
+z to interact
+"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(272, 156)
+zoom = Vector2(2.5, 2.5)
